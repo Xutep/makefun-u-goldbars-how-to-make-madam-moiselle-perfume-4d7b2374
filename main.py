@@ -59,6 +59,10 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(recipe)
+    # Read it back: the file on disk must be byte-for-byte the recipe.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    assert written == recipe, "written entry does not match the recipe"
     print(recipe)
     print(f"({len(recipe)} characters -> {path})")
 
